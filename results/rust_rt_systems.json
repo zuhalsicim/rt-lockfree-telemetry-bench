@@ -1,0 +1,7 @@
+{
+  "spsc_ring": {"frames": 4000000, "elapsed_ms": 66.916, "mframes_per_sec": 59.777, "p50_batch_ns": 1500.0, "p99_batch_ns": 8800.0, "p9999_batch_ns": 4576700.0},
+  "mutex_vecdeque": {"frames": 4000000, "elapsed_ms": 206.663, "mframes_per_sec": 19.355, "p50_batch_ns": 1200.0, "p99_batch_ns": 70300.0, "p9999_batch_ns": 5837000.0},
+  "spsc_throughput_speedup": 3.09,
+  "ecs_1m_entities": {"entities": 1000000, "frames": 20, "aos_mean_frame_ms": 3.841, "soa_mean_frame_ms": 3.876, "soa_speedup": 0.99, "soa_effective_gb_s": 12.38, "max_float_diff": 0.000e0},
+  "wal_crash_recovery": {"records": 10000, "write_ms": 3.276, "full_recover_ms": 2.662, "torn_tail_recovered": 9999, "bitflip_5001_recovered": 5000, "bad_header_2501_recovered": 2500, "silent_corruptions": 0}
+}

@@ -1,0 +1,21 @@
+{
+  "go_version": "go1.27.5",
+  "num_cpu": 12,
+  "coarse_rwmutex": {
+    "name": "coarse_rwmutex",
+    "goroutines": 32,
+    "total_ops": 2000000,
+    "elapsed_ms": 69.3472,
+    "mops_per_sec": 28.840385769000047,
+    "final_writes": 100000
+  },
+  "sharded_64_rwmutex": {
+    "name": "sharded_64_rwmutex",
+    "goroutines": 32,
+    "total_ops": 2000000,
+    "elapsed_ms": 58.4325,
+    "mops_per_sec": 34.227527488983014,
+    "final_writes": 100000
+  },
+  "sharded_speedup": 1.1867915971420013
+}
