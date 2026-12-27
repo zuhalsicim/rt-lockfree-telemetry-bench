@@ -123,7 +123,7 @@ pub fn bench_spsc_ring(total_frames: usize, batch_size: usize) -> QueueBenchResu
         if let Some(f) = ring.try_pop() {
             checksum = checksum.wrapping_add(f.seq);
             count += 1;
-            if count % batch_size == 0 {
+            if count.is_multiple_of(batch_size) {
                 samples.push(bt.elapsed().as_nanos() as u64);
                 bt = Instant::now();
             }
@@ -184,7 +184,7 @@ pub fn bench_mutex_queue(total_frames: usize, batch_size: usize) -> QueueBenchRe
         if let Some(f) = maybe {
             checksum = checksum.wrapping_add(f.seq);
             count += 1;
-            if count % batch_size == 0 {
+            if count.is_multiple_of(batch_size) {
                 samples.push(bt.elapsed().as_nanos() as u64);
                 bt = Instant::now();
             }

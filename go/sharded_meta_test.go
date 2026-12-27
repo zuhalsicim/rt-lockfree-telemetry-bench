@@ -20,11 +20,11 @@ type contentionStats struct {
 }
 
 type goBenchReport struct {
-	GoVersion   string          `json:"go_version"`
-	NumCPU      int             `json:"num_cpu"`
-	Coarse      contentionStats `json:"coarse_rwmutex"`
-	Sharded64   contentionStats `json:"sharded_64_rwmutex"`
-	Speedup     float64         `json:"sharded_speedup"`
+	GoVersion string          `json:"go_version"`
+	NumCPU    int             `json:"num_cpu"`
+	Coarse    contentionStats `json:"coarse_rwmutex"`
+	Sharded64 contentionStats `json:"sharded_64_rwmutex"`
+	Speedup   float64         `json:"sharded_speedup"`
 }
 
 func runWorkload(name string, store MetaStore, workers int, opsPerWorker int) contentionStats {

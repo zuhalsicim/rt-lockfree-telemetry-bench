@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use rt-lockfree-telemetry-bench or its benchmark outputs, please cite it as below."
+title: "rt-lockfree-telemetry-bench: Pure-Rust Wait-Free SPSC Ring, 1M-Entity Kinematics, CRC32 WAL, and Go 64-Shard Tombstone Benchmarks"
+version: 0.1.0
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: "https://github.com/zuhalsicim/rt-lockfree-telemetry-bench"
+authors:
+  - family-names: Karadavut
+    given-names: Zuhal
+keywords:
+  - rust
+  - golang
+  - lock-free
+  - spsc
+  - telemetry
+  - write-ahead-log
+  - concurrency
+  - benchmarking
