@@ -1,5 +1,11 @@
 # Real-Time Lock-Free Telemetry, 1M-Entity ECS, WAL & Sharded Go Metadata Benchmark
 
+<p>
+  <a href="https://github.com/zuhalsicim/rt-lockfree-telemetry-bench/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/rt-lockfree-telemetry-bench/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codespaces.new/zuhalsicim/rt-lockfree-telemetry-bench"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-black?logo=github" alt="Open in GitHub Codespaces"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0"></a>
+</p>
+
 Zero-dependency **Rust (`rustc 1.100.1`)** and **Go (`go 1.27.5`)** systems benchmark targeting low-latency robotics pipelines, game engines, security-critical WAL storage, and concurrent search/index servers. Measured on **AMD Ryzen 5 7600X (12 hardware threads)**.
 
 ## 1. Wait-Free Cache-Padded SPSC Ring Buffer vs `Mutex<VecDeque>` (Rust, `4,000,000` 32-Byte Frames)
@@ -37,3 +43,25 @@ Zero-dependency **Rust (`rustc 1.100.1`)** and **Go (`go 1.27.5`)** systems benc
 cd rust && cargo test --release --offline && cargo run --release --offline
 cd ../go && go test -v ./...
 ```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    P["Producer Thread"] -->|"Acquire/Release align(64)"| R["Wait-Free SPSC Ring"]
+    R --> C["Consumer Thread"]
+    C --> ECS["1M-Entity SoA Kinematics"]
+    C --> WAL["CRC32 Write-Ahead Log"]
+    WAL -->|"Crash Recovery Replay"| S["Verified State"]
+    G["Go 64-Shard Store"] -->|"Tombstone Compaction"| M["Contention Benchmark"]
+```
+
+## Multi-Architecture Bare-Metal Verification
+
+Verified on 2026-12-29 across bare-metal GCC Compile Farm servers (including two independent big-endian architectures: IBM `s390x` and POWER10 `ppc64`) via `cargo test --manifest-path rust/Cargo.toml --workspace`:
+
+| Host | Architecture | Endianness | Toolchain | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| `cfarm192` | `s390x` (IBM Z) | Big-endian | `rustc 1.93.1` / Ubuntu 26.04 | 3 passed, 0 failed (0.06s) |
+| `cfarm121` | `ppc64` (POWER10) | Big-endian | `rustc 1.99.1` / Debian forky | 3 passed, 0 failed (0.03s) |
+| `cfarm103` | `aarch64` (Apple M1) | Little-endian | `rustc 1.97.1` / Asahi Debian | 3 passed, 0 failed (0.05s) |
